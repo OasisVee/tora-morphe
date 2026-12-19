@@ -87,7 +87,7 @@
     if (features.appLock) selectModules([1388]);
     if (features.mediaEditor) selectModules([8873, 8889, 11153, 9025, 11634]);
     if (features.latexRender) selectModules([572, 6362, 9159, 12633, 12461]);
-    const revision = "1.24.0";
+    const revision = "1.24.1";
     // The Discord build these patches are pinned to (DiscordPatches.kt compatibleWith); shown on the About page.
     const DISCORD_VERSION = "355.10";
     // Module 120 owns setUpDefaltReactNativeEnvironment in this exact asset.
