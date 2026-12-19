@@ -9,7 +9,7 @@
     // IDs past the end read as undefined, so a module added in a later bundle is simply left alone.
     const targetModules = new Uint8Array(32768);
     function selectModules(ids) { for (let i = 0; i < ids.length; i++) targetModules[ids[i]] = 1; }
-    selectModules([17, 19, 120, 1149, 11717, 2189, 12408, 17062, 17216]);
+    selectModules([17, 19, 120, 1149, 2189, 12408, 17062, 17216]);
     if (features.picker) targetModules[414] = 1;
     if (features.voice) selectModules([1285, 8873, 8846]);
     if (features.anonFiles) selectModules([8846, 8899]);
@@ -13161,7 +13161,7 @@
     // given, and every settings route node, VENUS_PLUGINS too, is one of that navigator's screens (15736
     // getSettingScreens), so Back goes to Discord's settings like when you open Venus from there.
     function openSettings(target) {
-        // Ensure SettingsRendererConfig (15602) and SettingListRenderer (15733) are initialized before
+        // Ensure SettingsRendererConfig (17062) and SettingListRenderer (15733) are initialized before
         // opening SettingsNavigator so VENUS_PLUGINS is registered even on first tap after app restart
         // and SettingsList is non-null so the page never renders a blank black screen (#58).
         if (!status.menu) inspectedExport(17062, "SETTING_RENDERER_CONFIG");
@@ -25192,7 +25192,7 @@
             case 16146: return features.reviewDB ? hookComponent(exports, reviewGuild) : exports;
             case 7396: return features.systemEmoji && exports && exports.default ? replaceValue(exports, "default", propsComponent(exports.default, systemEmojiProps)) : exports;
             case 17062: exports.SETTING_RENDERER_CONFIG = nativeRegistry(exports.SETTING_RENDERER_CONFIG); return exports;
-            case 11717: return hookExport(exports, "createList", settingsSections);
+            case 12408: return hookExport(exports, "createList", settingsSections);
             case 16937: SettingsList = exports.SettingsList; return exports;
             case 11670: return features.copyBios ? hookComponent(exports, copyBio) : exports;
             case 5808:

@@ -135,10 +135,10 @@ function boot() {
   modules[15736] = { toSettingListItems: node => node };
   modules[15735] = { renderSettingItem: D.makeSettingItem(() => registry) };
   modules[15601] = { default: D.makeBlocklistStore() };
-  modules[11717] = { createList: x => x };
+  modules[12408] = { createList: x => x };
   const define = (id, exports) => global.__d((g, r, i, a, module) => { module.exports = exports; }, id, []);
   define(120, { default: () => {} });
-  [17, 19, 1164, 6542, 7172, 15733, 15735, 15736, 15601, 11717, 17062, 591, 589, 590, 1207].concat(S.hooked).forEach(id => define(id, modules[id]));
+  [17, 19, 1164, 6542, 7172, 15733, 15735, 15736, 15601, 12408, 17062, 591, 589, 590, 1207].concat(S.hooked).forEach(id => define(id, modules[id]));
   defined[120].exports.default();
   registry = defined[17062].exports.SETTING_RENDERER_CONFIG;
 }
