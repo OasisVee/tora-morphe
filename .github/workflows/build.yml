@@ -71,7 +71,14 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           python3 scripts/release_notes.py "$VERSION" > /tmp/notes.md
-          gh release create "$GITHUB_REF_NAME" \
-            "patches/build/libs/patches-${VERSION}.mpp" \
-            --title "$VERSION" \
-            --notes-file /tmp/notes.md
+          ASSET="patches/build/libs/patches-${VERSION}.mpp"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$ASSET" --clobber
+            gh release edit "$GITHUB_REF_NAME" \
+              --title "$VERSION" \
+              --notes-file /tmp/notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" "$ASSET" \
+              --title "$VERSION" \
+              --notes-file /tmp/notes.md
+          fi
