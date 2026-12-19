@@ -9,7 +9,7 @@
     // IDs past the end read as undefined, so a module added in a later bundle is simply left alone.
     const targetModules = new Uint8Array(32768);
     function selectModules(ids) { for (let i = 0; i < ids.length; i++) targetModules[ids[i]] = 1; }
-    selectModules([17, 19, 120, 1149, 2189, 12408, 17062, 17216]);
+    selectModules([17, 19, 120, 1149, 11717, 2189, 12408, 17062, 17216]);
     if (features.picker) targetModules[414] = 1;
     if (features.voice) selectModules([1285, 8873, 8846]);
     if (features.anonFiles) selectModules([8846, 8899]);
