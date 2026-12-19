@@ -1,4 +1,4 @@
-## [1.24.1](https://github.com/x2tora/tora-morphe/compare/v1.24.0...v1.24.1) (2026-12-19)
+## [1.24.1](https://github.com/OasisVee/tora-morphe/compare/390c04595b20e4bfacdcb50bac2a9fbb801593d4...v1.24.1) (2026-12-19)
 
 ### 🐛 Bug Fixes
 
