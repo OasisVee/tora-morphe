@@ -41,6 +41,7 @@ BOOTSTRAP_MODULES = [
     (1099, 'modules/routing/router_utils.tsx', ['shouldNavigate', 'transitionTo', 'transitionToGuild'], 'NavigationUtils'),
     (1113, 'intl/index.native.tsx', ['intl', 'getSystemLocale', 'getAvailableLocales'], 'Intl / Locale strings'),
     (1149, '../discord_common/js/packages/rtn-codegen/js/NativeFileModule.tsx', ['default'], 'NativeFileModule'),
+    (11717, None, ['createList'], 'Settings sections (Venus settings entry)'),
     (1190, 'design/void/Button/native/Button.tsx', ['ButtonColors'], 'ButtonColors (red confirm on risky features)'),
     (1192, 'modules/user_settings/ThemeStore.tsx', ['default', 'UNSET', 'SET'], 'ThemeStore'),
     (1251, None, ['murmur', 'noConflict'], 'MurmurHashV3'),
@@ -601,12 +602,20 @@ def main():
 
     registry = [mid for mid, _, exports, _ in BOOTSTRAP_MODULES if 'SETTING_RENDERER_CONFIG' in exports]
     registry_hooks = bootstrap_settings_registry_hooks()
-    registry_mismatch = len(registry) != 1 or registry_hooks != registry
+    sections = [mid for mid, _, exports, _ in BOOTSTRAP_MODULES if 'createList' in exports]
+    section_hooks = bootstrap_settings_section_hooks()
+    selected = bootstrap_selected_modules()
+    registry_mismatch = len(registry) != 1 or registry_hooks != registry or not set(registry_hooks).issubset(selected)
+    sections_mismatch = len(sections) != 1 or section_hooks != sections or not set(section_hooks).issubset(selected)
     if registry_mismatch:
-        print(f"  [MISMATCH] Settings registry module is {registry}, but nativeRegistry hooks {registry_hooks}")
+        print(f"  [MISMATCH] Settings registry module is {registry}, but nativeRegistry hooks {registry_hooks} (selected: {sorted(selected)})")
     else:
         print(f"  OK: nativeRegistry hooks the checked settings registry module {registry[0]}.")
-    return 1 if moved or missing_hbc or unchecked or registry_mismatch else 0
+    if sections_mismatch:
+        print(f"  [MISMATCH] Settings sections module is {sections}, but settingsSections hooks {section_hooks} (selected: {sorted(selected)})")
+    else:
+        print(f"  OK: settingsSections hooks the checked, selected module {sections[0]}.")
+    return 1 if moved or missing_hbc or unchecked or registry_mismatch or sections_mismatch else 0
 
 
 def bootstrap_module_ids():
@@ -627,6 +636,25 @@ def bootstrap_settings_registry_hooks():
     src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../patches/src/main/resources/venus/bootstrap.js')).read()
     return [int(mid) for mid in re.findall(
         r'case\s+(\d+):\s*exports\.SETTING_RENDERER_CONFIG\s*=\s*nativeRegistry', src)]
+
+
+def bootstrap_settings_section_hooks():
+    """Module IDs whose createList exports are wrapped by settingsSections."""
+    import re
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../patches/src/main/resources/venus/bootstrap.js')).read()
+    return [int(mid) for mid in re.findall(
+        r'case\s+(\d+):\s*return hookExport\(exports,\s*"createList",\s*settingsSections\)', src)]
+
+
+def bootstrap_selected_modules():
+    """Metro IDs that decorateDefine will activate for at least one feature selection."""
+    import re
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../patches/src/main/resources/venus/bootstrap.js')).read()
+    ids = set()
+    for match in re.findall(r'selectModules\(\[([\d,\s]+)\]', src):
+        ids.update(int(mid) for mid in re.findall(r'\d+', match))
+    ids.update(int(mid) for mid in re.findall(r'targetModules\[(\d+)\]\s*=\s*1', src))
+    return ids
 
 
 def write_module_map(out=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'module-map.md')):

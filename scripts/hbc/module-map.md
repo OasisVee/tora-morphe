@@ -321,6 +321,7 @@ The supported Discord version and bundle hash live in `DiscordPatches.kt` and `H
 | 11634 | `modules/media_uploads/native/UploadPreviewActionSheet.tsx` | BottomSheet, DraftType | UploadPreviewActionSheet (Trim and mute media & Strip EXIF rows) |
 | 11638 | `design/components/Icon/native/redesign/generated/PollsIcon.tsx` | PollsIcon | PollsIcon (Hide extra buttons) |
 | 11642 | `modules/media_keyboard/native/components/MediaKeyboardBottomSheetActions.tsx` | default | MediaKeyboardBottomSheetActions (Hide extra buttons: attach menu) |
+| 11717 | - | createList | Settings sections (Venus settings entry) |
 | 11739 | `design/components/Icon/native/redesign/generated/ClydeIcon.tsx` | ClydeIcon | ClydeIcon (Remove anything: Discord join date) |
 | 11817 | `design/components/Icon/native/redesign/generated/GiftIcon.tsx` | GiftIcon | GiftIcon |
 | 11855 | `design/components/Icon/native/redesign/generated/PencilSparkleIcon.tsx` | PencilSparkleIcon | PencilSparkleIcon (Local edit) |

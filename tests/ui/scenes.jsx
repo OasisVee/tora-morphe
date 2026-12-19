@@ -518,9 +518,9 @@ function GuildMenu({ defined }) {
   </RN.View>;
 }
 
-// Discord's Settings screen: its own sections around Account, run through createList (11084), which Venus hooks to add
+// Discord's Settings screen: its own sections around Account, run through createList (11717), which Venus hooks to add
 // its section. Discord's rows are labels only; Venus's rows are the real registry nodes.
-// Discord 350.8's own sections and rows (SettingsOverviewScreen 17675), with each row's icon from its setting def.
+// Discord's own sections and rows (SettingsOverviewScreen), with each row's icon from its setting def.
 const DISCORD_SECTIONS = [["Account Settings", [["PREMIUM", "Get Nitro", "NitroWheelIcon"], ["ACCOUNT", "Account", "UserCircleIcon"],
   ["CONTENT_AND_SOCIAL", "Content & Social", "FriendsIcon"], ["DATA_AND_PRIVACY", "Data & Privacy", "ShieldLockIcon"],
   ["SPONSORED_CONTENT_PREFERENCES", "Sponsored Content", "QuestsIcon"], ["FAMILY_CENTER", "Family Center", "GroupIcon"],
@@ -537,7 +537,7 @@ const DISCORD_SECTIONS = [["Account Settings", [["PREMIUM", "Get Nitro", "NitroW
   [null, [["LOGOUT", "Log Out", "DoorExitIcon"]]]];
 function SettingsScreen({ defined, registry }) {
   const plain = Object.fromEntries(DISCORD_SECTIONS.flatMap(([, rows]) => rows.map(([id, label, icon]) => [id, { type: "route", title: label, IconComponent: D.makeIcon(icon) }])));
-  const config = defined[11084].exports.createList({ sections: DISCORD_SECTIONS.map(([label, rows]) => ({ label, settings: rows.map(r => r[0]) })) });
+  const config = defined[11717].exports.createList({ sections: DISCORD_SECTIONS.map(([label, rows]) => ({ label, settings: rows.map(r => r[0]) })) });
   const List = defined[15733] ? defined[15733].exports.SettingsList : null;
   const all = Object.assign({}, registry, plain);
   // Through toSettingListItems (15736) like Discord's list, which leaves out rows Remove anything took away.
