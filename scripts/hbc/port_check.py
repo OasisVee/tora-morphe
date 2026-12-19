@@ -598,7 +598,15 @@ def main():
         print(f"  [UNCHECKED] id={mid:5d} path={B.paths().get(mid)!r}: add it to BOOTSTRAP_MODULES, then run --map")
     if not unchecked:
         print("  OK: every module ID in bootstrap.js is checked above.")
-    return 1 if moved or missing_hbc or unchecked else 0
+
+    registry = [mid for mid, _, exports, _ in BOOTSTRAP_MODULES if 'SETTING_RENDERER_CONFIG' in exports]
+    registry_hooks = bootstrap_settings_registry_hooks()
+    registry_mismatch = len(registry) != 1 or registry_hooks != registry
+    if registry_mismatch:
+        print(f"  [MISMATCH] Settings registry module is {registry}, but nativeRegistry hooks {registry_hooks}")
+    else:
+        print(f"  OK: nativeRegistry hooks the checked settings registry module {registry[0]}.")
+    return 1 if moved or missing_hbc or unchecked or registry_mismatch else 0
 
 
 def bootstrap_module_ids():
@@ -611,6 +619,14 @@ def bootstrap_module_ids():
         for match in re.findall(pattern, src):
             ids.update(int(x) for x in re.findall(r'\d+', match))
     return ids
+
+
+def bootstrap_settings_registry_hooks():
+    """Module IDs whose SETTING_RENDERER_CONFIG exports are wrapped by nativeRegistry."""
+    import re
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../patches/src/main/resources/venus/bootstrap.js')).read()
+    return [int(mid) for mid in re.findall(
+        r'case\s+(\d+):\s*exports\.SETTING_RENDERER_CONFIG\s*=\s*nativeRegistry', src)]
 
 
 def write_module_map(out=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'module-map.md')):
