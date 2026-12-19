@@ -25191,7 +25191,7 @@
             case 16201: return features.reviewDB ? hookExport(exports, "ContextMenuPopout", reviewMenu) : exports;
             case 16146: return features.reviewDB ? hookComponent(exports, reviewGuild) : exports;
             case 7396: return features.systemEmoji && exports && exports.default ? replaceValue(exports, "default", propsComponent(exports.default, systemEmojiProps)) : exports;
-            case 16783: exports.SETTING_RENDERER_CONFIG = nativeRegistry(exports.SETTING_RENDERER_CONFIG); return exports;
+            case 17062: exports.SETTING_RENDERER_CONFIG = nativeRegistry(exports.SETTING_RENDERER_CONFIG); return exports;
             case 11717: return hookExport(exports, "createList", settingsSections);
             case 16937: SettingsList = exports.SettingsList; return exports;
             case 11670: return features.copyBios ? hookComponent(exports, copyBio) : exports;
