@@ -1,3 +1,9 @@
+## [1.24.1](https://github.com/x2tora/tora-morphe/compare/v1.24.0...v1.24.1) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **Discord - Venus settings:** Fixed patch settings not appearing in Discord's Settings screen
+
 ## [1.24.0](https://github.com/x2tora/tora-morphe/compare/v1.23.12...v1.24.0) (2026-11-30)
 
 ### 🚀 Updated App Support
