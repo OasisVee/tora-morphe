@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-11-30T10:43:40",
-  "description": "### \ud83d\ude80 Updated App Support\n\n* **Discord:** Add support for `355.10 - Stable`\n",
-  "download_url": "https://github.com/x2tora/tora-morphe/releases/download/v1.24.0/patches-1.24.0.mpp",
-  "page_url": "https://github.com/x2tora/tora-morphe/releases/tag/v1.24.0",
+  "created_at": "2026-12-19T20:57:53",
+  "description": "### \ud83d\udc1b Bug Fixes\n\n* **Discord - Venus settings:** Fixed patch settings not appearing in Discord's Settings screen\n",
+  "download_url": "https://github.com/OasisVee/tora-morphe/releases/download/v1.24.1/patches-1.24.1.mpp",
+  "page_url": "https://github.com/OasisVee/tora-morphe/releases/tag/v1.24.1",
   "signature_download_url": "",
-  "version": "1.24.0"
+  "version": "1.24.1"
 }
